@@ -1,69 +1,126 @@
-import Image from "next/image";
+
+"use client";
+
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
+    <main className="min-h-screen bg-[#fffdf9]">
+      <nav className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-4 border-b bg-white px-6 py-5 shadow-sm md:px-16">
+        <Link href="/" className="text-2xl font-bold text-green-800">
+          🌸 BloomMarket
+        </Link>
+
+        <div className="flex flex-wrap items-center gap-5 text-sm font-medium">
+          <Link href="/" className="hover:text-green-700">Home</Link>
+          <Link href="/buyer" className="hover:text-green-700">Marketplace</Link>
+          <Link href="#about" className="hover:text-green-700">About</Link>
+          <Link href="/farmer" className="hover:text-green-700">Farmer</Link>
+          <Link href="/buyer" className="hover:text-green-700">Buyer</Link>
+        </div>
+      </nav>
+
+      <section className="grid items-center gap-10 px-6 py-20 md:grid-cols-2 md:px-20 md:py-28">
+        <div>
+          <p className="mb-4 font-semibold uppercase tracking-widest text-green-700">
+            Fresh flowers. Fair prices.
+          </p>
+
+          <h1 className="mb-6 text-5xl font-bold leading-tight text-green-950 md:text-6xl">
+            From Flower Farms to Your Doorstep.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+
+          <p className="mb-8 max-w-lg text-lg leading-8 text-stone-600">
+            BloomMarket connects flower farmers directly with buyers.
+            Discover fresh flowers, support local farmers and enjoy
+            transparent pricing.
+          </p>
+
+          <div className="flex flex-wrap gap-4">
+            <Link
+              href="/buyer"
+              className="rounded-lg bg-green-800 px-7 py-3 font-semibold text-white hover:bg-green-900"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Explore Flowers →
+            </Link>
+
+            <Link
+              href="/farmer"
+              className="rounded-lg border border-green-800 px-7 py-3 font-semibold text-green-800 hover:bg-green-50"
             >
-              Learning
-            </a>{" "}
-            center.
+              Sell Your Flowers
+            </Link>
+          </div>
+        </div>
+
+        <div className="rounded-3xl bg-green-100 p-10 text-center">
+          <div className="text-9xl">💐</div>
+          <h2 className="mt-5 text-3xl font-bold text-green-900">
+            Freshness in Every Bloom
+          </h2>
+          <p className="mt-3 text-green-800">
+            A better marketplace for farmers and flower lovers.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="bg-green-50 px-6 py-16 md:px-20">
+        <h2 className="mb-3 text-center text-3xl font-bold text-green-950">
+          Why BloomMarket?
+        </h2>
+
+        <p className="mb-12 text-center text-stone-600">
+          Making flower trading simpler, fairer and more accessible.
+        </p>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            ["🌱", "Direct Selling", "Farmers can sell directly to customers without unnecessary middlemen."],
+            ["💰", "Fair Pricing", "Transparent prices help farmers receive better value for their flowers."],
+            ["🌸", "Fresh Flowers", "Buyers can discover a variety of flowers from local farms."],
+          ].map((item) => (
+            <div key={item[1]} className="rounded-2xl bg-white p-8 text-center shadow-sm">
+              <div className="mb-4 text-5xl">{item[0]}</div>
+              <h3 className="mb-3 text-xl font-bold text-green-900">{item[1]}</h3>
+              <p className="leading-7 text-stone-600">{item[2]}</p>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section id="about" className="px-6 py-20 text-center md:px-20">
+        <h2 className="mb-5 text-3xl font-bold text-green-950">
+          About BloomMarket
+        </h2>
+
+        <p className="mx-auto max-w-3xl leading-8 text-stone-600">
+          BloomMarket is a digital selling platform for floriculture.
+          It aims to connect flower farmers and buyers through one
+          convenient platform. By reducing dependency on intermediaries,
+          the platform helps farmers reach customers directly while
+          allowing buyers to explore fresh flowers at transparent prices.
+        </p>
+      </section>
+
+      <section className="bg-green-900 px-6 py-16 text-center text-white">
+        <h2 className="mb-4 text-3xl font-bold">
+          Be a Part of BloomMarket
+        </h2>
+        <p className="mb-7 text-green-100">
+          Whether you grow flowers or love buying them, there's a place for you.
+        </p>
+
+        <Link
+          href="/farmer"
+          className="rounded-lg bg-white px-7 py-3 font-bold text-green-900 hover:bg-green-100"
+        >
+          Get Started
+        </Link>
+      </section>
+
+      <footer className="bg-stone-950 px-6 py-8 text-center text-sm text-white">
+        © 2026 BloomMarket. Connecting Farmers and Buyers.
+      </footer>
+    </main>
   );
 }
